@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Leo Hart, a portfolio template
 
-## Getting Started
+The source code of the portfolio from the HankTheTank tutorial: one page for a made-up design engineer called Leo Hart, built with Next.js and [DiMaac UI](https://ui.dimaac.com) components, then put online for free with GitHub and Vercel.
 
-First, run the development server:
+This is the free version. Your work shows as a grid of project cards, and each card plays its video when you hover it. The video also shows a Pro Project Folder; it isn't in this repo.
+
+## What's on the page
+
+- **Clothes Rack** at the top: a rail of 3D tees that turn to face you ([DiMaac UI](https://ui.dimaac.com/components/clothes-rack), free)
+- **Postcard Word** for the name and the city: hover for a stack of photos, click to flip ([DiMaac UI](https://ui.dimaac.com/components/postcard-word), free)
+- **Resizable Text** for the role: drag a corner like a text layer in Figma ([DiMaac UI](https://ui.dimaac.com/components/resizable-text), free)
+- The email copies itself when you click it
+- Your work as a grid of cards
+- A menu that follows you to the work section, and a footer clock in Leo's time
+
+## Make it yours
+
+Everything personal lives in `lib/site.ts`: your name, role, city, time zone, email, photos, links, the shirts on the rack and your projects. Photos and videos go in `public/`.
+
+## Run it
+
+You need [Node.js](https://nodejs.org/en/download) and [Git](https://git-scm.com/downloads).
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Put it online
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Push it to your own GitHub repository, then import that repository on [Vercel](https://vercel.com) and click Deploy. Every push after that updates the live site.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built with Next.js, React, Tailwind CSS, Lenis and three.js.
