@@ -38,6 +38,8 @@ const LOAD_DIP = 2;
 const RISE = 0.22; // seconds from launch to the top of the arc
 const SETTLE = 0.3; // seconds of landing after it touches down
 const PEEK_OUT = 320; // ms for the next card to slide out from behind
+const EDGE = 16; // the stack keeps at least this far from the sides of the screen
+const REACH = 12; // how far the tilted cards and the one peeking out behind reach past the front card's sides
 
 type Pose = { x: number; y: number; r: number; s: number };
 const pose = (p: Pose) => `translate(${p.x.toFixed(2)}px, ${p.y.toFixed(2)}px) rotate(${p.r.toFixed(3)}deg) scale(${p.s.toFixed(4)})`;
@@ -228,6 +230,27 @@ export function PostcardWord({ children, photos, width = 156, ratio = 1.5, tilt 
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLSpanElement>(null);
   const postcards = usePostcards(list.length, height + PAD * 2);
+
+  // Keep the stack on screen: a word near the side of a phone would push its photos off the edge (and the page would
+  // scroll sideways), so the stack slides in from over the word just far enough to stay EDGE px inside the screen
+  const [shift, setShift] = useState(0);
+  useLayoutEffect(() => {
+    const place = () => {
+      const word = wrap.current;
+      if (!word) return;
+      const box = word.getBoundingClientRect();
+      const centre = box.left + box.width / 2;
+      const half = (width + PAD * 2) / 2 + REACH;
+      const screen = document.documentElement.clientWidth;
+      const least = EDGE + half - centre;
+      const most = screen - EDGE - half - centre;
+      setShift(Math.round(least > most ? screen / 2 - centre : Math.min(Math.max(0, least), most)));
+    };
+    place();
+    window.addEventListener("resize", place);
+    document.fonts?.ready.then(place);
+    return () => window.removeEventListener("resize", place);
+  }, [width]);
   const sources = list.join("\n");
 
   // Warm the other photos so each one pops up without a blank frame
@@ -270,7 +293,7 @@ export function PostcardWord({ children, photos, width = 156, ratio = 1.5, tilt 
   };
 
   return (
-    <span ref={wrap} className={`pw ${className}`} style={{ "--pw-w": `${width}px`, "--pw-h": `${height}px`, "--pw-tilt": `${tilt}deg`, "--pw-frame": frame } as CSSProperties}>
+    <span ref={wrap} className={`pw ${className}`} style={{ "--pw-w": `${width}px`, "--pw-h": `${height}px`, "--pw-tilt": `${tilt}deg`, "--pw-frame": frame, "--pw-shift": `${shift}px` } as CSSProperties}>
       <style href="dimaac-postcard-word" precedence="default">
         {css}
       </style>
@@ -335,15 +358,15 @@ const css = `
 }
 .pw-top {
   bottom: calc(100% + 10px);
-  transform: translate(-50%, 8px) scale(0.94) rotate(var(--pw-tilt));
+  transform: translate(calc(-50% + var(--pw-shift, 0px)), 8px) scale(0.94) rotate(var(--pw-tilt));
 }
 .pw-bottom {
   top: calc(100% + 10px);
-  transform: translate(-50%, -8px) scale(0.94) rotate(var(--pw-tilt));
+  transform: translate(calc(-50% + var(--pw-shift, 0px)), -8px) scale(0.94) rotate(var(--pw-tilt));
 }
 .pw-stack.is-open {
   opacity: 1;
-  transform: translate(-50%, 0) scale(1) rotate(var(--pw-tilt));
+  transform: translate(calc(-50% + var(--pw-shift, 0px)), 0) scale(1) rotate(var(--pw-tilt));
 }
 .pw-card {
   position: absolute;

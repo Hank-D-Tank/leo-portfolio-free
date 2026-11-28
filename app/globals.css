@@ -41,6 +41,12 @@ body {
   overflow-x: clip;
 }
 
+/* iPhone Safari lets you pan sideways past body's clip when something is wider than the screen (the folder's soft
+   shadow is), so the page content clips itself too: no sideways scroll on any phone */
+main {
+  overflow-x: clip;
+}
+
 ::selection {
   background: var(--strong);
   color: var(--paper);
