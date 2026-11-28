@@ -23,7 +23,7 @@ export function Nav() {
   return (
     <nav className="nav" aria-label="Main" style={{ "--at": atWork ? 1 : 0 } as CSSProperties}>
       <span aria-hidden="true" className="nav-pill" />
-      <a href="#" aria-label="Home" className={`nav-icon ${atWork ? "" : "is-active"}`}>
+      <a href="#top" aria-label="Home" className={`nav-icon ${atWork ? "" : "is-active"}`}>
         <svg {...icon} aria-hidden="true">
           <path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z" />
         </svg>
